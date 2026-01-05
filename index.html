@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whale Watcher - Polymarket</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐋</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <h1 class="logo">WHALE WATCHER</h1>
+            <span class="subtitle">Polymarket Insider Tracker</span>
+        </div>
+        <div class="header-right">
+            <div class="connection-status" id="connectionStatus">
+                <span class="status-dot"></span>
+                <span class="status-text">Initializing...</span>
+            </div>
+            <button class="btn-enable-audio" id="enableAudio">Enable Audio</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Tracked Markets</h2>
+                <div class="sidebar-header-right">
+                    <span class="market-count" id="marketCount">0</span>
+                    <button class="btn-refresh" id="refreshMarkets" title="Refresh markets">↻</button>
+                </div>
+            </div>
+            <div class="sidebar-filters">
+                <label class="filter-label">
+                    <input type="checkbox" id="filterPolitics" checked>
+                    <span>Politics</span>
+                </label>
+                <label class="filter-label">
+                    <input type="checkbox" id="filterCrypto" checked>
+                    <span>Crypto</span>
+                </label>
+                <label class="filter-label">
+                    <input type="checkbox" id="filterScience" checked>
+                    <span>Science/Tech</span>
+                </label>
+                <label class="filter-label">
+                    <input type="checkbox" id="filterGlobal" checked>
+                    <span>Global</span>
+                </label>
+            </div>
+            <div class="markets-list" id="marketsList">
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <span>Loading markets...</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="stat-label">Total Trades</span>
+                    <span class="stat-value" id="totalTrades">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Whale Trades ($5k+)</span>
+                    <span class="stat-value whale" id="whaleTrades">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Total Volume</span>
+                    <span class="stat-value" id="totalVolume">$0</span>
+                </div>
+            </div>
+
+            <div class="trades-container">
+                <table class="trades-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Market Question</th>
+                            <th>Outcome</th>
+                            <th>Side</th>
+                            <th>Size</th>
+                            <th>Price</th>
+                            <th>Value ($)</th>
+                            <th>Maker</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tradesBody">
+                        <tr class="no-trades">
+                            <td colspan="8">
+                                <div class="empty-trades">
+                                    <div class="whale-icon">🐋</div>
+                                    <div class="empty-text">Initializing whale tracker...</div>
+                                    <div class="empty-subtext">Trades over $1,000 will appear here</div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
